@@ -6,7 +6,7 @@
 
 **This MDC does not match the MDC of slf4j!** It is a standard Map interface implementation plus it contains a special key for context
 search. If you want to use a context for logging, such as the MDC of slf4j, then this new MDC will help you. A fundamental problem is that
-slf4j stores data on the LocalThread, while in a reactive environment, the data are given according to context. So it is necessary to create
+slf4j store's data on the LocalThread, while in a reactive environment, the data are given according to context. So it is necessary to create
 a map that we store on a special ID. This ID is mdcContextId. If would you like to store multiple contexts in parallel? Yes, you can. Them
 separated by context key.
 
@@ -21,9 +21,6 @@ Kotlin. See table.
 | MDCContext.read(String)                               | Mono\<MDC> | Same, just you can enter the ID what looking for                                                         | v1.0.0    |
 | MDCContext.read(ContextView)                          | Mono\<MDC> | Based on the default key and from the specified source context.                                          | v1.0.0    |
 | MDCContext.read(ContextView, String)                  | Mono\<MDC> | In essence, we look for the given ID in the given context.                                               | v1.0.0    |
-| MDCContext.put(Context, Map\<String, String>)         | Context    | Store data with default context ID                                                                       | v1.0.0    |
-| MDCContext.put(Context, String, Map\<String, String>) | Context    | Store data with specified context ID                                                                     | v1.0.0    |
-| MDCContext.put(Context, MDC)                          | Context    | Store data by MDC                                                                                        | v1.0.0    |
 | MDCContext.put(Context, MDC...)                       | Context    | Store data by more MDC (different contextID)                                                             | v1.1.0    |
 
 #### Usage Kotlin
@@ -34,9 +31,6 @@ Kotlin. See table.
 | suspend fun readMDC(String)                                   | MDC     | like: MDCContext.read(String)                               | v1.0.0    |
 | fun readMDC(ContextView?)                                     | MDC     | like: MDCContext.read(ContextView)                          | v1.0.0    |
 | fun readMDC(contextView: ContextView?, mdcContextKey: String) | MDC     | like: MDCContext.read(ContextView, String)                  | v1.0.0    |
-| fun putMdc(Context, Map\<String, String>)                     | Context | like: MDCContext.put(Context, Map\<String, String>)         | v1.1.0    |
-| fun putMdc(Context, String, Map\<String, String>)             | Context | like: MDCContext.put(Context, String, Map\<String, String>) | v1.1.0    |
-| fun putMdc(Context, MDC)                                      | Context | like: MDCContext.put(Context, MDC)                          | v1.1.0    |
 | fun putMdc(Context, vararg MDC)                               | Context | like: MDCContext.put(Context, MDC...)                       | v1.0.0    |
 
 Of course, putMdc is interchangeable with MDCContext in a Kotlin environment.
@@ -70,7 +64,7 @@ proxy for the java class. So we have a choice them by language.
 
 In spite of all these, there is a difference between Java and Kotlin return values.
 
-- **Java**: All logger method will return `Mono<Context>` what you have to be able to subscription it.
+- **Java**: All logger methods will return `Mono<Context>` what you have to be able to subscription it.
 - **Kotlin**: In contrast, the methods provided by the Kotlin class return with a `Unit` because no subscription is required in the
   Coroutine environment. Also, the methods are `suspend` methods.
 
