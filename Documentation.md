@@ -1,4 +1,4 @@
-**==> writing still in progress [issue](https://github.com/Numichi/reactive-logger/issues/2) <==**
+**==> writing still in progress [[issue](https://github.com/Numichi/reactive-logger/issues/2)] <==**
 
 ## Documentation
 
