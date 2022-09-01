@@ -58,3 +58,5 @@ public void main(String[] args) {
     // ...
 }
 ```
+
+## Hook (from v3.0.0)
